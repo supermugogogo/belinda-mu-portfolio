@@ -1,0 +1,16 @@
+#licensure .licensure-card {
+  display: grid;
+  grid-template-columns: clamp(4rem, 19vw, 9rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.8rem, 3vw, 2rem);
+}
+#licensure .licensure-logo {
+  display: block;
+  width: 100%;
+  height: clamp(3rem, 10vw, 4rem);
+  object-fit: contain;
+  object-position: center;
+}
+#licensure .licensure-copy { min-width: 0; overflow-wrap: anywhere; }
+#licensure .licensure-card a:hover,
+#licensure .licensure-card a:focus-visible { text-decoration: underline; }

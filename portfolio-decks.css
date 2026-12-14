@@ -1,0 +1,62 @@
+/* Research: a horizontal deck inside its section; untouched if JS is unavailable. */
+.research-deck-controls[hidden]{display:none}
+.research-deck.is-enhanced{--research-edge:#e1d8a6;--research-card-bg:#fff;position:relative}
+.research-deck-controls{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin:0 0 .85rem;flex-wrap:wrap}
+.research-deck-instruction{display:flex;align-items:baseline;gap:.55rem .8rem;flex-wrap:wrap;color:#385147}
+.research-deck-instruction span{font:750 .75rem/1.4 system-ui,sans-serif;letter-spacing:.13em}
+.research-deck-instruction small{font:500 .81rem/1.4 system-ui,sans-serif;color:#506359}
+.research-deck-nav,.research-deck-dots{display:flex;align-items:center;gap:.34rem}
+.research-deck-arrow,.research-deck-dots button{
+  display:grid;place-items:center;min-width:2.5rem;min-height:2.5rem;padding:.25rem .45rem;
+  border:1px solid #d9ddcd;border-radius:999px;background:#fff;color:#145449;
+  font:700 .78rem/1 system-ui,sans-serif;cursor:pointer;
+}
+.research-deck-arrow{font-size:1.1rem}
+.research-deck-arrow:disabled{opacity:.42;cursor:default}
+.research-deck-dots button[aria-current="true"]{background:#ffed41;border-color:#cab845;color:#241f11}
+.research-deck-nav button:hover:not(:disabled){border-color:#145449}
+.research-deck-nav button:focus-visible{outline:2px solid #145449;outline-offset:3px}
+.research-deck.is-enhanced .research-deck-stage{position:relative;isolation:isolate;padding-bottom:1.1rem}
+.research-deck.is-enhanced .research-deck-stage::before,.research-deck.is-enhanced .research-deck-stage::after{
+  content:"";position:absolute;z-index:0;bottom:.32rem;top:.7rem;left:.8rem;right:.8rem;
+  background:#fff4c9;border:1px solid var(--research-edge);border-radius:17px;pointer-events:none;
+}
+.research-deck.is-enhanced .research-deck-stage::after{
+  bottom:.72rem;top:.35rem;left:.4rem;right:.4rem;background:#fffbee;
+}
+#research .research-deck.is-enhanced .research-projects{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;gap:0;
+  align-items:stretch;position:relative;z-index:1;isolation:isolate;
+  overflow:hidden;touch-action:pan-y;
+  border:1px solid var(--research-edge);border-radius:18px;background:#fff;
+}
+#research .research-deck.is-enhanced article.research-project{
+  grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+  align-self:stretch;align-items:stretch;width:100%;height:auto;min-height:18.5rem;
+  margin:0;padding:0;border:0;border-radius:0;overflow:hidden;
+  background:var(--research-card-bg);box-shadow:none;
+}
+#research .research-deck.is-enhanced .research-project[aria-hidden="true"]:not(.research-leaving){visibility:hidden}
+#research .research-deck.is-enhanced .research-project.research-leaving{z-index:1;pointer-events:none}
+#research .research-deck.is-enhanced .research-project.research-arriving{z-index:2}
+#research .research-deck.is-enhanced .research-art{
+  width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;
+  border:0;border-right:1px solid #e9e6d8;background:#f6f6f1;padding:clamp(.55rem,1.5vw,1.2rem);
+}
+#research .research-deck.is-enhanced .research-art img{
+  position:relative;width:100%;height:auto;max-height:clamp(14rem,36vh,23rem);aspect-ratio:auto;
+  object-fit:contain;object-position:center;padding:0;
+}
+#research .research-deck.is-enhanced .research-card-body{padding:clamp(1rem,2.6vw,2.55rem);justify-content:center}
+#research .research-deck.is-enhanced .research-card-body h3{font-size:clamp(1.2rem,2vw,1.86rem);line-height:1.14}
+#research .research-deck.is-enhanced .research-card-summary{margin:.82rem 0 0;font-size:.875rem;line-height:1.62}
+#research .research-deck.is-enhanced .research-links{margin:.75rem 0 0}
+@media(max-width:660px){
+  .research-deck-controls{column-gap:1.2rem}
+  #research .research-deck.is-enhanced article.research-project{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:0}
+  #research .research-deck.is-enhanced .research-card-body{padding:1rem}
+  #research .research-deck.is-enhanced .research-art{border-right:0;border-bottom:1px solid #e9e6d8}
+  #research .research-deck.is-enhanced .research-art img{height:clamp(105px,28vw,190px);max-height:none}
+}
+
+.research-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -1,0 +1,30 @@
+#research{background:#f6f4ec;padding:clamp(2.85rem,6vw,5.1rem) 0}
+#research>.research-gallery{width:min(1160px,calc(100% - 3rem));margin:0 auto;padding:0}
+.research-heading{margin:0 0 1.65rem}
+.research-kicker{margin:0 0 .55rem;font:.72rem/1.4 system-ui,sans-serif;letter-spacing:.16em;color:#356359;font-weight:750;text-transform:uppercase}
+.research-heading h2{font:700 clamp(1.9rem,3.6vw,3.05rem)/1.04 Georgia,serif;letter-spacing:-.03em}
+.research-heading>p:last-child{margin:.9rem 0 0;color:#466058;font-size:1rem;line-height:1.6}
+.research-projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.72rem,1.35vw,1.2rem);align-items:start}
+.research-project{--project-accent:#24614e;min-width:0;height:100%;display:flex;flex-direction:column;background:#fffdfa;border:1px solid #dedbd0;border-radius:15px;overflow:hidden;box-shadow:0 2px 5px #2537290b}
+.research-project.metacognition{--project-accent:#31558a}
+.research-project.inquiry{--project-accent:#885311}
+.research-project.restorative{--project-accent:#7b473e}
+.research-art{margin:0;aspect-ratio:330/216;overflow:hidden;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #dedbd0;background:#fff}
+.research-art img{display:block;width:100%;height:100%;object-fit:contain}
+.research-art img.poster-thumbnail{object-fit:contain;padding:.57rem;box-sizing:border-box}
+.research-card-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:clamp(.85rem,1.35vw,1.15rem)}
+.research-card-label{margin:0 0 .52rem;color:var(--project-accent);font:700 .71rem/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.research-card-body h3{color:#263a34;font:700 clamp(1.12rem,1.6vw,1.42rem)/1.14 Georgia,serif;letter-spacing:-.014em;overflow-wrap:break-word;margin:0}
+.research-card-summary{margin:.6rem 0 .85rem;color:#486059;font-size:.8125rem;line-height:1.58}
+.research-links{display:flex;flex-direction:column;gap:.4rem;margin-top:auto;padding-top:.25rem;font-size:.8125rem}
+.research-links a{text-decoration:underline;text-underline-offset:.2em;color:var(--project-accent);font-weight:650}
+@media(max-width:930px){.research-projects{grid-template-columns:repeat(2,minmax(0,1fr))}.research-card-body h3{font-size:1.32rem}}
+@media(max-width:520px){#research>.research-gallery{width:calc(100% - 2rem)}.research-projects{grid-template-columns:1fr}.research-art{max-height:230px}.research-art img:not(.poster-thumbnail){object-fit:contain}}
+/* Scope the older site's research-card overrides to this gallery layout. */
+#research .research-project{padding:0;align-self:stretch}
+#research .research-art{margin:0}
+#research .research-art img{max-height:none;object-position:center}
+#research .research-art img.poster-thumbnail{object-fit:contain}
+@media(max-width:520px){.research-card-summary{font-size:.875rem}}
+
+#research .research-art img{object-fit:contain}

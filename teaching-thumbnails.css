@@ -1,0 +1,33 @@
+#experience .teaching-resource-layout {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, 13rem));
+  gap: clamp(.55rem, 1.4vw, 1rem);
+  align-items: stretch;
+}
+#experience .teaching-resource-copy { min-width: 0; }
+#experience .teaching-resource-preview {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d8dacc;
+  border-radius: 6px;
+  background: #fff;
+}
+#experience .teaching-site-thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* Keep the IELTS screenshot at its intrinsic ratio instead of filling the text row. */
+#experience .teaching-resource-preview--natural { align-self: center; }
+#experience .teaching-resource-preview--natural .teaching-site-thumbnail {
+  position: static;
+  height: auto;
+}

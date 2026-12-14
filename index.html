@@ -10,7 +10,7 @@
   <!-- Font Awesome CDN：模块与社交图标 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script>
-    tailwind.config = { theme: { extend: { colors: { cream:'#fffaf2', paper:'#fffdf9', coral:'#d9644a', sage:'#39766d', ink:'#283b38', sand:'#f4e5d0', blush:'#f9e1d7' }, fontFamily: { serif:['Georgia','Cambria','serif'], sans:['Inter','ui-sans-serif','system-ui','sans-serif'] } } } };
+    tailwind.config = { theme: { extend: { colors: { cream:'#ffffff', paper:'#ffffff', coral:'#145449', sage:'#145449', ink:'#171914', sand:'#e7e6da', blush:'#fff3a3' }, fontFamily: { serif:['Georgia','Cambria','serif'], sans:['Inter','ui-sans-serif','system-ui','sans-serif'] } } } };
   </script>
   <style>
     html { scroll-behavior: smooth; }
@@ -22,13 +22,13 @@
     /* 取消背景大图，改为标题上方的小插画标识 */
     #summary, #education, #skills, #experience, #licensure, #honors, #contact { background-image: none; }
     #summary .flex.h-12.w-12, #education .flex.h-12.w-12, #skills .flex.h-12.w-12, #research .flex.h-12.w-12, #experience .flex.h-12.w-12, #licensure .flex.h-12.w-12, #honors .flex.h-12.w-12, #contact .flex.h-12.w-12 { width: 5rem; height: 3.25rem; border-radius: .75rem; background-color: transparent; background-repeat: no-repeat; background-position: center; background-size: contain; }
-    #summary .flex.h-12.w-12 { background-image: url('illustration-summary.png'); }
-    #education .flex.h-12.w-12 { background-image: url('illustration-education.png'); }
-    #skills .flex.h-12.w-12 { background-image: url('illustration-skills.png'); }
-    #research .flex.h-12.w-12 { background-image: url('illustration-research.png'); }
-    #experience .flex.h-12.w-12 { background-image: url('illustration-experience.png'); }
-    #licensure .flex.h-12.w-12, #honors .flex.h-12.w-12 { background-image: url('illustration-credentials.png'); }
-    #contact .flex.h-12.w-12 { background-image: url('illustration-contact.png'); }
+    #summary .flex.h-12.w-12 { background-image: url('illustration-summary.webp'); }
+    #education .flex.h-12.w-12 { background-image: url('illustration-education.webp'); }
+    #skills .flex.h-12.w-12 { background-image: url('illustration-skills.webp'); }
+    #research .flex.h-12.w-12 { background-image: url('illustration-research.webp'); }
+    #experience .flex.h-12.w-12 { background-image: url('illustration-experience.webp'); }
+    #licensure .flex.h-12.w-12, #honors .flex.h-12.w-12 { background-image: url('illustration-credentials.webp'); }
+    #contact .flex.h-12.w-12 { background-image: url('illustration-contact.webp'); }
     #summary .flex.h-12.w-12 i, #education .flex.h-12.w-12 i, #skills .flex.h-12.w-12 i, #research .flex.h-12.w-12 i, #experience .flex.h-12.w-12 i, #licensure .flex.h-12.w-12 i, #honors .flex.h-12.w-12 i, #contact .flex.h-12.w-12 i { display: none; }
     /* 紧凑版式：减少模块纵向留白，并把每个模块的小插画固定到标题区右上角。 */
     #summary, #education, #skills, #research, #experience, #licensure, #honors, #contact { padding-top: 3rem !important; padding-bottom: 3rem !important; }
@@ -73,8 +73,19 @@
     #contact textarea { min-height: 6rem; }
     @media (min-width: 768px) { main > section[id] { padding-top: 3.25rem !important; padding-bottom: 3.25rem !important; } }
   </style>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="research-gallery.css"><link rel="stylesheet" href="portfolio-yellow.css">
+
+  <link rel="stylesheet" href="portfolio-decks.css?v=21">
+  <script type="module" src="research-deck.mjs?v=21"></script>
+  <link rel="stylesheet" href="engagement.css?v=19">
+  <link rel="stylesheet" href="teaching-thumbnails.css?v=24">
+  <script type="module" src="legacy-section-links.mjs?v=21"></script>
+
+  <link rel="stylesheet" href="skill-tags.css?v=23">
+  <link rel="stylesheet" href="licensure.css?v=26">
 </head>
 <body class="font-sans text-ink antialiased">
+<div class="portfolio-sheet">
   <!-- 顶部导航：严格对应简历原始模块顺序；href 可用于修改页面内跳转位置 -->
   <header class="sticky top-0 z-50 border-b border-sand/80 bg-cream/95 backdrop-blur">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Main navigation">
@@ -86,6 +97,7 @@
         <!-- 内部锚点链接：研究经历 --> <a href="#research" class="hover:text-coral">Research</a>
         <!-- 内部锚点链接：教学经历 --> <a href="#experience" class="hover:text-coral">Experience</a>
         <!-- 内部锚点链接：会议与演讲 --> <a href="#presentations" class="hover:text-coral">Presentations</a>
+        <a href="#skills" class="hover:text-coral">Skills</a>
         <!-- 内部锚点链接：联系方式 --> <a href="#contact" class="hover:text-coral">Contact</a>
       </div>
       <!-- 内部锚点链接：快速联系 --> <a href="#contact" class="rounded-full bg-coral px-4 py-2 text-sm font-bold text-white transition hover:bg-ink">Get in touch</a>
@@ -94,8 +106,8 @@
 
   <main id="top">
     <!-- 页首信息：姓名、照片、邮箱、地址；严格对应简历顶部信息 -->
-    <section class="relative overflow-hidden bg-sand">
-      <div class="absolute -right-20 top-0 h-64 w-64 rounded-full bg-blush/70"></div><div class="leaf absolute -left-16 bottom-4 h-36 w-48 bg-sage/15"></div>
+    <section class="portfolio-hero relative overflow-hidden">
+
       <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.2fr_.8fr] md:py-20">
         <div>
           <p class="mb-4 font-bold uppercase tracking-[.22em] text-sage">Educator · Researcher-in-Training</p>
@@ -107,13 +119,13 @@
             <span><i class="fa-solid fa-location-dot mr-2 text-coral"></i>Charlotte, NC</span>
           </div>
         </div>
-        <!-- 个人照片：如需替换，请用同名 profile-photo.png 覆盖 outputs 文件夹内的图片 -->
-        <div class="mx-auto w-full max-w-[310px]"><div class="relative"><div class="leaf absolute -inset-4 bg-coral/20"></div><img src="profile-photo.png" alt="Portrait of Belinda Mu" class="relative aspect-[4/5] w-full rounded-[2rem] object-cover object-center shadow-xl shadow-coral/20" /></div></div>
+        <!-- 个人照片：如需替换，请用同名 profile-photo.webp 覆盖 outputs 文件夹内的图片 -->
+        <div class="mx-auto w-full max-w-[310px]"><div class="relative"><img src="profile-photo.webp" alt="Portrait of Belinda Mu" class="relative aspect-[4/5] w-full rounded-[2rem] object-cover object-center shadow-xl shadow-coral/20" /></div></div>
       </div>
     </section>
 
     <!-- PROFESSIONAL SUMMARY：简历第 1 个内容模块 -->
-    <section id="summary" class="scroll-mt-20 bg-paper py-16 md:py-20"><div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[.6fr_1.4fr]"><div><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blush text-coral"><i class="fa-solid fa-heart" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">01 / Professional Summary</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">A learner-centered educator.</h2></div><p class="self-center text-lg leading-8">Highly accomplished educator and researcher-in-training with over 11 years of extensive experience supporting multilingual and bilingual learners in K–12 and immersive settings. A current Ph.D. student at UNC Charlotte specializing in Curriculum and Instruction, combining deep practical teaching expertise with emerging quantitative research capabilities, cross-cultural qualitative research, and foundational Python programming.</p></div></section>
+    <section id="summary" class="scroll-mt-20 bg-paper py-16 md:py-20"><div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[.6fr_1.4fr]"><div><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blush text-coral"><i class="fa-solid fa-heart" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">01 / Professional Summary</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">About Me</h2></div><p class="self-center text-lg leading-8">I’m a bilingual educator with over a decade of teaching experience, including English and IELTS instruction in China and Mandarin immersion in North Carolina public schools. I’m now a Ph.D. student in Curriculum and Instruction at UNC Charlotte, where my research interests center on digital scaffolding and AI feedback in second-language learning.</p></div></section>
 
     <!-- EDUCATION：简历第 2 个内容模块，保持原始学校顺序 -->
     <section id="education" class="scroll-mt-20 py-16 md:py-20"><div class="mx-auto max-w-6xl px-5"><div class="flex items-end justify-between gap-4"><div><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage/10 text-sage"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">02 / Education</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">Education</h2></div><i class="fa-solid fa-book-open hidden text-6xl text-sand md:block" aria-hidden="true"></i></div><div class="mt-10 grid gap-5 md:grid-cols-3">
@@ -122,45 +134,113 @@
       <article class="rounded-3xl border border-sand bg-paper p-7"><p class="font-bold text-coral">Graduation Year: 2010</p><h3 class="mt-4 font-serif text-2xl font-bold">B.A. in English Education</h3><p class="mt-2 font-semibold text-sage">Zaozhuang University</p><p class="mt-3 text-sm leading-6">Shandong, China</p></article>
     </div></div></section>
 
-    <!-- TECHNICAL & LANGUAGE SKILLS：简历第 3 个内容模块 -->
-    <section id="skills" class="scroll-mt-20 bg-sage py-16 text-white md:py-20"><div class="mx-auto max-w-6xl px-5"><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-sand"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sand">03 / Technical & Language Skills</p><h2 class="mt-3 font-serif text-4xl font-bold">Skills</h2><div class="mt-10 grid gap-5 md:grid-cols-3"><article class="rounded-3xl bg-white/10 p-7"><i class="fa-solid fa-microscope text-2xl text-sand" aria-hidden="true"></i><h3 class="mt-4 text-xl font-bold">Research & Data Toolsets</h3><p class="mt-3 leading-7 text-white/85">Foundational Python (basic logic, control flow, Turtle Graphics) and foundational algebra.</p></article><article class="rounded-3xl bg-white/10 p-7"><i class="fa-solid fa-laptop text-2xl text-sand" aria-hidden="true"></i><h3 class="mt-4 text-xl font-bold">Educational Technology</h3><p class="mt-3 leading-7 text-white/85">Wordwall, Kahoot, Quizizz, Seesaw, BrainPOP, Generation Genius, and Flocabulary.</p></article><article class="rounded-3xl bg-white/10 p-7"><i class="fa-solid fa-language text-2xl text-sand" aria-hidden="true"></i><h3 class="mt-4 text-xl font-bold">Languages</h3><p class="mt-3 leading-7 text-white/85">Native Mandarin Chinese and fluent English; bilingual instructor.</p></article></div></div></section>
-
     <!-- RESEARCH BACKGROUND：简历第 4 个内容模块 -->
-    <section id="research" class="scroll-mt-20 py-16 md:py-20"><div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[.75fr_1.25fr]"><div><!-- 保留原有模块大标题；研究海报显示在标题下方 --><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blush text-coral"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">04 / Research Background</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">Research Background</h2><!-- 研究海报图片：如需替换，请用同名 capstone-poster.jpg 覆盖 outputs 文件夹内的图片 --><figure class="mt-8 overflow-hidden rounded-3xl border border-sand bg-paper shadow-sm"><img src="capstone-poster.jpg" alt="Capstone poster: Teachers' Global Perspectives on Restorative Approaches to Classroom Management" class="w-full object-cover" /><figcaption class="border-t border-sand px-5 py-4"><p class="text-xs font-bold uppercase tracking-[.16em] text-sage">Capstone Research Poster</p><p class="mt-1 font-serif text-lg font-bold">Teachers' Global Perspectives</p></figcaption></figure></div><article class="rounded-3xl border border-sand bg-paper p-7 md:p-9"><p class="font-bold text-coral">Graduate Researcher · Elon University</p><h3 class="mt-3 font-serif text-2xl font-bold">Restorative Practices in Classroom Management Across Different Cultural Contexts</h3><ul class="mt-6 space-y-4 leading-7"><li class="flex gap-3"><i class="fa-solid fa-seedling mt-1 text-sage" aria-hidden="true"></i><span>Conducted cross-cultural qualitative research with educators and administrators from five countries.</span></li><li class="flex gap-3"><i class="fa-solid fa-seedling mt-1 text-sage" aria-hidden="true"></i><span>Designed semi-structured interview protocols and led academic data collection.</span></li><li class="flex gap-3"><i class="fa-solid fa-seedling mt-1 text-sage" aria-hidden="true"></i><span>Analyzed respect, authority, and social-emotional learning in multicultural education settings.</span></li></ul></article></div></section>
+    <section id="research" class="scroll-mt-20">
+ <div class="research-gallery">
+  <div class="research-heading">
+   <p class="research-kicker">03 / Research</p>
+   <h2 class="section-title">Research Background</h2>
+   <p>Three current projects in language learning and one earlier study in classroom management.</p>
+  </div>
+  <div class="research-deck" role="region" aria-label="Research project cards">
+   <div class="research-deck-controls" hidden>
+    <div class="research-deck-instruction"><span>PROJECTS</span><small id="research-deck-hint">← → to flip research cards</small></div>
+    <div class="research-deck-nav">
+     <button class="research-deck-arrow" type="button" data-step="-1" aria-label="Previous research project">←</button>
+     <div class="research-deck-dots" aria-label="Jump to research project"></div>
+     <button class="research-deck-arrow" type="button" data-step="1" aria-label="Next research project">→</button>
+    </div>
+   </div>
+   <div class="research-deck-stage">
+  <div class="research-projects" id="research-project-track"><article class="research-project scaffolding" aria-labelledby="research-title-1">
+  <figure class="research-art"><img src="research-integrated-ielts.webp" alt="Screenshots of the IELTS speaking website showing visual vocabulary, reusable speaking templates, practice, and AI feedback." width="1393" height="760" loading="lazy" decoding="async"></figure>
+  <div class="research-card-body">
+   <p class="research-card-label">Website prototype</p>
+   <h3 id="research-title-1">Integrated Digital Scaffolding for IELTS Speaking</h3>
+   <p class="research-card-summary">An author-built IELTS Speaking website brings visual vocabulary, reusable answer templates, recording, and AI feedback into one practice task. Learners can use these supports to start speaking right away instead of mastering each skill separately.</p>
+  </div>
+ </article><article class="research-project metacognition" aria-labelledby="research-title-2">
+  <figure class="research-art"><img src="research-metacognitive-regulation.webp" alt="Diagram connecting digital scaffolding and AI feedback to planning, monitoring, and evaluation in second-language learning." width="1600" height="902" loading="lazy" decoding="async"></figure>
+  <div class="research-card-body">
+   <p class="research-card-label">Proposed study</p>
+   <h3 id="research-title-2">Metacognitive Regulation with Digital Scaffolding in IELTS Speaking Part 2</h3>
+   <p class="research-card-summary">This proposed study examines how learners plan, monitor, and evaluate their IELTS Speaking Part 2 practice. It focuses on how they use website prompts and AI feedback to decide what to revise between two speaking attempts.</p>
+  </div>
+ </article><article class="research-project inquiry" aria-labelledby="research-title-3">
+  <figure class="research-art"><img src="research-mandarin-inquiry.webp" alt="Classroom inquiry storyboard on school change over time, organized around planning, acting, observing, and reflecting." width="1600" height="901" loading="lazy" decoding="async"></figure>
+  <div class="research-card-body">
+   <p class="research-card-label">Classroom proposal</p>
+   <h3 id="research-title-3">Inquiry-Based Learning and Participatory Action Research</h3>
+   <p class="research-card-summary">This classroom proposal uses an inquiry into how the school has changed to give students a reason to speak Mandarin. Students use digital language supports to share their findings and work with the teacher to decide which supports to keep or revise.</p>
+  </div>
+ </article><article class="research-project restorative" aria-labelledby="research-title-4">
+  <figure class="research-art"><img src="capstone-poster.jpg" alt="Original Elon capstone poster on restorative classroom practices" class="poster-thumbnail"></figure>
+  <div class="research-card-body">
+   <p class="research-card-label">Elon capstone</p>
+   <h3 id="research-title-4">Restorative Practices in Classroom Management Across Different Cultural Contexts</h3>
+   <p class="research-card-summary">This qualitative study draws on interviews with educators and administrators from five countries. It explores how ideas about respect and authority shape classroom management and how educators adapt restorative practices to their cultural contexts.</p>
+   <p class="research-links"><a href="research-paper.html">Read the research paper</a><a href="capstone-poster.jpg">View the full poster</a></p>
+  </div>
+ </article></div>
+   </div>
+   <p class="research-sr" aria-live="polite" id="research-deck-announcement"></p>
+  </div>
+ </div>
+</section>
 
     <!-- PROFESSIONAL TEACHING EXPERIENCE：简历第 5 个内容模块 -->
-    <section id="experience" class="scroll-mt-20 bg-blush/55 py-16 md:py-20"><div class="mx-auto max-w-6xl px-5"><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral/15 text-coral"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">05 / Professional Teaching Experience</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">Professional Teaching Experience</h2><div class="mt-10 grid gap-6 lg:grid-cols-2"><article class="rounded-3xl bg-paper p-7 shadow-sm"><p class="font-bold text-coral">Aug 2021 – Present</p><h3 class="mt-2 font-serif text-2xl font-bold">Mandarin Immersion Teacher</h3><p class="mt-2 font-semibold text-sage">Harrisburg Elementary School & Cox Mill Elementary School</p><p class="mt-1 text-sm">Cabarrus County, NC</p><ul class="mt-5 space-y-3 text-sm leading-6"><li>Designed Mandarin, math, science, and social studies curricula for Kindergarten and 4th Grade immersion classrooms.</li><li>Collaborated in school- and district-level PLCs to review data, align standards, and co-design curriculum maps.</li><li>Developed differentiated strategies and integrated Seesaw, Kahoot, and BrainPOP to support formative assessment.</li></ul><!-- 中文词汇网页：嵌入 Mandarin Immersion Teacher 工作经历卡片 --> <div class="mt-6 rounded-2xl border border-sage/20 bg-sage/5 p-5"><div class="flex items-start gap-3"><i class="fa-solid fa-language mt-1 text-lg text-coral" aria-hidden="true"></i><div><p class="font-bold text-ink">Chinese Vocabulary Learning Hub</p><p class="mt-1 text-sm leading-6">Interactive Chinese vocabulary practice for multilingual learners.</p><!-- 中文词汇网页链接：本地电脑使用；网站正式发布后，请替换为线上公开网址 --> <a href="https://supermugogogo.github.io/roll-and-read/" target="_blank" rel="noopener" class="mt-3 inline-flex text-sm font-bold text-coral hover:text-sage">Open learning resource <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a></div></div></div></article><article class="rounded-3xl bg-paper p-7 shadow-sm"><p class="font-bold text-coral">May 2014 – Jun 2021</p><h3 class="mt-2 font-serif text-2xl font-bold">English Language Instructor<span class="mt-1 block text-xl text-sage">IELTS Testing Instructor</span></h3><p class="mt-3 text-sm">China</p><ul class="mt-5 space-y-3 text-sm leading-6"><li>Delivered multi-level language acquisition instruction focused on literacy, listening comprehension, and expressive speaking.</li><li>Built culturally relevant lessons that broadened global awareness for diverse student age groups.</li><li>Mentored advanced candidates preparing for international English proficiency examinations.</li></ul><!-- 雅思口语学习网页：嵌入 English Language Instructor 工作经历卡片 --> <div class="mt-6 rounded-2xl border border-coral/20 bg-coral/5 p-5"><div class="flex items-start gap-3"><i class="fa-solid fa-comments mt-1 text-lg text-coral" aria-hidden="true"></i><div><p class="font-bold text-ink">IELTS Speaking Learning Hub</p><p class="mt-1 text-sm leading-6">Interactive resources for IELTS Speaking practice, strategies, and confidence building.</p><!-- 雅思口语网页链接：本地电脑使用；网站正式发布后，请替换为线上公开网址 --> <a href="https://ielts-speaking-public.supermugogogo.chatgpt.site/ielts-speaking-course/index.html#part1" target="_blank" rel="noopener" class="mt-3 inline-flex text-sm font-bold text-coral hover:text-sage">Explore IELTS Speaking resource <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a></div></div></div></article></div></div></section>
+    <section id="experience" class="scroll-mt-20 bg-blush/55 py-16 md:py-20"><div class="mx-auto max-w-6xl px-5"><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral/15 text-coral"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">05 / Professional Teaching Experience</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">Professional Teaching Experience</h2><div class="mt-10 grid gap-6 lg:grid-cols-2"><article class="rounded-3xl bg-paper p-7 shadow-sm"><p class="font-bold text-coral">Aug 2021 – May 2026</p><h3 class="mt-2 font-serif text-2xl font-bold">Mandarin Immersion Teacher</h3><p class="mt-2 font-semibold text-sage">Harrisburg Elementary School & Cox Mill Elementary School</p><p class="mt-1 text-sm">Cabarrus County, NC</p><ul class="mt-5 space-y-3 text-sm leading-6"><li>Designed Mandarin, math, science, and social studies curricula for Kindergarten and 4th Grade immersion classrooms.</li><li>Collaborated in school- and district-level PLCs to review data, align standards, and co-design curriculum maps.</li><li>Developed differentiated strategies and integrated Seesaw, Kahoot, and BrainPOP to support formative assessment.</li></ul><!-- 中文词汇网页：嵌入 Mandarin Immersion Teacher 工作经历卡片 --> <div class="mt-6 rounded-2xl border border-sage/20 bg-sage/5 p-5"><div class="flex items-start gap-3"><i class="fa-solid fa-language mt-1 text-lg text-coral" aria-hidden="true"></i><div class="teaching-resource-layout"><div class="teaching-resource-copy"><p class="font-bold text-ink">Chinese Vocabulary Learning Hub</p><p class="mt-1 text-sm leading-6">Interactive Chinese vocabulary practice for multilingual learners.</p><!-- 中文词汇网页链接：本地电脑使用；网站正式发布后，请替换为线上公开网址 --> <a href="https://supermugogogo.github.io/roll-and-read/" target="_blank" rel="noopener" class="mt-3 inline-flex text-sm font-bold text-coral hover:text-sage">Open learning resource <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a></div><div class="teaching-resource-preview"><img class="teaching-site-thumbnail" src="roll-and-read-thumbnail.webp" alt="Roll and Read Chinese vocabulary worksheet library" width="240" height="165" loading="lazy" decoding="async"></div></div></div></div></article><article class="rounded-3xl bg-paper p-7 shadow-sm"><p class="font-bold text-coral">May 2014 – Jun 2021</p><h3 class="mt-2 font-serif text-2xl font-bold">English Language Instructor<span class="mt-1 block text-xl text-sage">IELTS Testing Instructor</span></h3><p class="mt-3 text-sm">China</p><ul class="mt-5 space-y-3 text-sm leading-6"><li>Delivered multi-level language acquisition instruction focused on literacy, listening comprehension, and expressive speaking.</li><li>Built culturally relevant lessons that broadened global awareness for diverse student age groups.</li><li>Mentored advanced candidates preparing for international English proficiency examinations.</li></ul><!-- 雅思口语学习网页：嵌入 English Language Instructor 工作经历卡片 --> <div class="mt-6 rounded-2xl border border-coral/20 bg-coral/5 p-5"><div class="flex items-start gap-3"><i class="fa-solid fa-comments mt-1 text-lg text-coral" aria-hidden="true"></i><div class="teaching-resource-layout"><div class="teaching-resource-copy"><p class="font-bold text-ink">IELTS Speaking Learning Hub</p><p class="mt-1 text-sm leading-6">Interactive resources for IELTS Speaking practice, strategies, and confidence building.</p><!-- 雅思口语网页链接：本地电脑使用；网站正式发布后，请替换为线上公开网址 --> <a href="https://ielts-speaking-public.supermugogogo.chatgpt.site/ielts-speaking-course/index.html#part1" target="_blank" rel="noopener" class="mt-3 inline-flex text-sm font-bold text-coral hover:text-sage">Explore IELTS Speaking resource <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a></div><div class="teaching-resource-preview teaching-resource-preview--natural"><img class="teaching-site-thumbnail" src="ielts-speaking-thumbnail.webp" alt="IELTS Speaking Learning Hub and its six Part 1 lesson cards" width="240" height="156" loading="lazy" decoding="async"></div></div></div></div></article></div></div></section>
 
     <!-- PRESENTATIONS & ENGAGEMENT：简历第 6 个内容模块 -->
     <section id="presentations" class="scroll-mt-20 bg-paper py-16 md:py-20">
       <div class="mx-auto max-w-6xl px-5">
         <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral/15 text-coral"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i></div>
-        <p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">06 / Presentations &amp; Engagement</p>
+        <p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">05 / Presentations &amp; Engagement</p>
         <h2 class="section-title mt-3 font-serif text-4xl font-bold">Presentations &amp; Engagement</h2>
-        <div class="mt-10 grid gap-5 lg:grid-cols-[1.15fr_.85fr]">
-          <article class="rounded-3xl border border-sand bg-cream p-7 shadow-sm">
-            <p class="font-bold text-coral">Conference Presentation</p>
-            <h3 class="mt-3 font-serif text-2xl font-bold">Enhancing Bilingual Instruction Through AI-Assisted Web Tools</h3>
-            <div class="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
-              <span class="rounded-full bg-sage/10 px-3 py-1.5 text-sage"><i class="fa-solid fa-users mr-2" aria-hidden="true"></i>FLANC Conference</span>
-              <span class="rounded-full bg-coral/10 px-3 py-1.5 text-coral"><i class="fa-solid fa-microphone mr-2" aria-hidden="true"></i>Lead Presenter</span>
-              <span class="rounded-full bg-sand px-3 py-1.5 text-ink"><i class="fa-regular fa-calendar mr-2" aria-hidden="true"></i>October 4, 2026</span>
+        <div class="engagement-grid">
+          <article class="engagement-card">
+            <figure class="engagement-media engagement-certificate"><img src="flanc-2026-certificate.webp" alt="FLANC Certificate of Presentation for Zongchao Mu" width="1200" height="928" loading="lazy" decoding="async"></figure>
+            <div class="engagement-copy">
+              <p class="engagement-label">Conference Presentation</p>
+              <h3>Enhancing Bilingual Instruction Through AI-Assisted Web Tools</h3>
+              <p class="engagement-detail">2026 FLANC Fall Conference · October 4, 2026</p>
+              <a href="flanc-2026-presentation-certificate.pdf" target="_blank" rel="noopener">View presentation certificate</a>
             </div>
           </article>
-          <article class="rounded-3xl border border-sand bg-white p-7 shadow-sm">
-            <p class="font-bold text-coral">Cultural Ambassador Panels</p>
-            <ul class="mt-4 space-y-4 text-sm leading-6">
-              <li class="border-l-2 border-sage pl-4"><p class="font-bold">Fall 2026 Cultural Ambassador Panel</p><p class="mt-1 text-sage">Panelist · Fall 2026</p></li>
-              <li class="border-l-2 border-coral pl-4"><p class="font-bold">Cultural Ambassador Fulbright Panel</p><p class="mt-1 text-sage">Panelist · 2026</p></li>
-            </ul>
+          <article class="engagement-card">
+            <figure class="engagement-media"><img src="fall-cultural-ambassador-panel.webp" alt="Panelists speaking to a classroom audience at the Fall Cultural Ambassador panel" width="370" height="302" loading="lazy" decoding="async"></figure>
+            <div class="engagement-copy">
+              <p class="engagement-label">Panelist · Fall 2026</p>
+              <h3>Fall 2026 Cultural Ambassador Panel</h3>
+            </div>
+          </article>
+          <article class="engagement-card">
+            <figure class="engagement-media"><img src="fulbright-cultural-ambassador-panel.webp" alt="Group photo from the Cultural Ambassador Fulbright panel" width="411" height="231" loading="lazy" decoding="async"></figure>
+            <div class="engagement-copy">
+              <p class="engagement-label">Panelist · 2026</p>
+              <h3>Cultural Ambassador Fulbright Panel</h3>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- TECHNICAL & LANGUAGE SKILLS：简历第 3 个内容模块 -->
+    <section id="skills" class="scroll-mt-20 py-16 md:py-20"><div class="mx-auto max-w-6xl px-5"><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage/10 text-sage"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">06 / Professional Skills</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">Skills</h2><div class="mt-10 grid gap-5 md:grid-cols-3"><article class="rounded-3xl bg-paper p-7"><i class="fa-solid fa-book-open text-2xl text-sage" aria-hidden="true"></i><h3 class="mt-4 text-xl font-bold">Teaching &amp; Curriculum</h3><ul role="list" class="portfolio-skill-tags"><li>Curriculum Development</li><li>Bilingual Education</li><li>Differentiated Instruction</li><li>Formative Assessment</li></ul></article><article class="rounded-3xl bg-paper p-7"><i class="fa-solid fa-laptop text-2xl text-sage" aria-hidden="true"></i><h3 class="mt-4 text-xl font-bold">Instructional Design &amp; Technology</h3><ul role="list" class="portfolio-skill-tags"><li>Instructional Design</li><li>Educational Technology</li><li>Interactive Content Development</li><li>Python (Foundational)</li></ul></article><article class="rounded-3xl bg-paper p-7"><i class="fa-solid fa-comments text-2xl text-sage" aria-hidden="true"></i><h3 class="mt-4 text-xl font-bold">Research &amp; Communication</h3><ul role="list" class="portfolio-skill-tags"><li>Literature Review</li><li>Research Design</li><li>Public Speaking</li></ul></article></div></div></section>
+
     <!-- LICENSURE & PROFESSIONAL AFFILIATIONS：简历第 7 个内容模块 -->
 
-    <section id="licensure" class="scroll-mt-20 py-16 md:py-20"><div class="mx-auto max-w-6xl px-5"><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage/10 text-sage"><i class="fa-solid fa-certificate" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">07 / Licensure & Professional Affiliations</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">Licensure & Affiliations</h2><div class="mt-10 grid gap-5 md:grid-cols-2"><article class="rounded-3xl border border-sand bg-paper p-7"><h3 class="text-xl font-bold">Professional Educator's License</h3><p class="mt-2 font-semibold text-coral">California & North Carolina State Board of Education</p><p class="mt-4 leading-7">Endorsements: Elementary Education (K–6) and English as a Second Language (ESL K–12).</p></article><article class="rounded-3xl border border-sand bg-paper p-7"><h3 class="text-xl font-bold">Active Member</h3><p class="mt-2 font-semibold text-coral">Chinese Language Teachers Association of North Carolina</p><p class="mt-4 leading-7">Engages in state-level PLCs focused on language technology integration and curriculum mapping.</p></article></div></div></section>
+    <section id="licensure" class="scroll-mt-20 py-16 md:py-20"><div class="mx-auto max-w-6xl px-5"><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage/10 text-sage"><i class="fa-solid fa-certificate" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">07 / Licensure</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">Teaching Licensure</h2><div class="mt-10 grid grid-cols-1 gap-5"><article class="licensure-card rounded-3xl border border-sand bg-paper p-7">
+  <img class="licensure-logo" src="nc-dpi-logo.webp" alt="" width="470" height="71" loading="lazy" decoding="async">
+  <div class="licensure-copy"><h3 class="text-xl font-bold">North Carolina Educator License</h3>
+  <p class="mt-2 font-semibold text-coral"><a href="https://www.dpi.nc.gov/educators/educators-licensure" target="_blank" rel="noopener">North Carolina Department of Public Instruction</a></p>
+  <p class="mt-4 leading-7">Elementary Education (K–6) and English as a Second Language (ESL K–12).</p></div>
+</article>
+<article class="licensure-card rounded-3xl border border-sand bg-paper p-7">
+  <img class="licensure-logo" src="california-ctc-seal.webp" alt="" width="275" height="276" loading="lazy" decoding="async">
+  <div class="licensure-copy"><h3 class="text-xl font-bold">California Multiple Subject Teaching Credential</h3>
+  <p class="mt-2 font-semibold text-coral"><a href="https://www.ctc.ca.gov/credentials/leaflets/cl-561/" target="_blank" rel="noopener">California Commission on Teacher Credentialing</a></p></div>
+</article></div></div></section>
 
     <!-- AWARDS & HONORS：简历第 8 个内容模块 -->
     <section id="honors" class="scroll-mt-20 bg-sand py-16 md:py-20"><div class="mx-auto max-w-6xl px-5"><div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-coral/15 text-coral"><i class="fa-solid fa-award" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">08 / Awards & Honors</p><h2 class="section-title mt-3 font-serif text-4xl font-bold">Awards & Honors</h2><div class="mt-10 grid gap-5 md:grid-cols-3"><div class="rounded-3xl bg-paper p-7"><i class="fa-solid fa-medal text-2xl text-coral" aria-hidden="true"></i><p class="mt-4 font-bold">Phi Kappa Phi Honor Society</p><p class="mt-1 text-sm">Elected Member · Elon University</p></div><div class="rounded-3xl bg-paper p-7"><i class="fa-solid fa-star text-2xl text-coral" aria-hidden="true"></i><p class="mt-4 font-bold">Teacher of the Month Nominee</p><p class="mt-1 text-sm">Cox Mill Elementary School</p></div><div class="rounded-3xl bg-paper p-7"><i class="fa-solid fa-trophy text-2xl text-coral" aria-hidden="true"></i><p class="mt-4 font-bold">National Scholarship</p><p class="mt-1 text-sm">Shandong Agricultural Administrators' College</p></div></div></div></section>
@@ -169,35 +249,16 @@
     <section id="contact" class="scroll-mt-20 bg-paper py-16 md:py-20"><div class="mx-auto max-w-2xl px-5 text-center"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blush text-coral"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></div><p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-sage">Contact</p><h2 class="mt-3 font-serif text-4xl font-bold">Start a conversation.</h2><p class="mt-4 leading-7">For research, teaching, student support, and curriculum design opportunities.</p><!-- Formspree 表单：已接入专属提交端点；如需更换，请修改 action 中的 URL --><form action="https://formspree.io/f/xkodezde" method="POST" class="mt-8 rounded-3xl border border-sand bg-cream p-6 text-left"><input type="hidden" name="_subject" value="New portfolio website enquiry" /><div class="grid gap-4 sm:grid-cols-2"><div><label for="name" class="mb-2 block text-sm font-bold">Name</label><input id="name" name="name" type="text" required class="w-full rounded-xl border border-sand bg-white px-4 py-3 outline-none focus:border-coral" /></div><div><label for="visitor-email" class="mb-2 block text-sm font-bold">Email</label><input id="visitor-email" name="email" type="email" required class="w-full rounded-xl border border-sand bg-white px-4 py-3 outline-none focus:border-coral" /></div></div><div class="mt-4"><label for="message" class="mb-2 block text-sm font-bold">Message</label><textarea id="message" name="message" rows="5" required class="w-full rounded-xl border border-sand bg-white px-4 py-3 outline-none focus:border-coral"></textarea></div><button type="submit" class="mt-5 w-full rounded-xl bg-coral px-5 py-3 font-bold text-white transition hover:bg-ink"><i class="fa-solid fa-paper-plane mr-2"></i>Send message</button></form><div class="mt-6 flex justify-center gap-5 text-xl"><!-- GitHub 链接：将 # 替换为你的 GitHub 主页 URL --> <a href="#" target="_blank" rel="noopener" aria-label="GitHub profile" class="hover:text-coral"><i class="fa-brands fa-github"></i></a><!-- LinkedIn 链接：将 # 替换为你的 LinkedIn 主页 URL --> <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn profile" class="hover:text-coral"><i class="fa-brands fa-linkedin"></i></a><!-- 邮件链接：修改 href 即可更换邮箱 --> <a href="mailto:supermugogogo@gmail.com" aria-label="Email Zongchao Mu" class="hover:text-coral"><i class="fa-solid fa-envelope"></i></a></div></div></section>
   </main>
   <footer class="bg-ink px-5 py-7 text-center text-sm text-white/75">© 2026 Belinda Mu · Educator & Researcher-in-Training</footer>
+</div>
   <!-- 研究模块增强：用原创研究插画替换原海报，并加入研究论文网页入口 -->
   <script>
     (function () {
-      const research = document.querySelector('#research');
-      if (!research) return;
-
-      const researchCard = research.querySelector('article');
-      if (researchCard) {
-        const paperLink = document.createElement('div');
-        paperLink.className = 'mt-7 rounded-2xl border border-sage/20 bg-sage/5 p-5';
-        paperLink.innerHTML = `
-          <div class="flex items-start gap-3">
-            <i class="fa-solid fa-file-lines mt-1 text-lg text-coral" aria-hidden="true"></i>
-            <div>
-              <p class="font-bold text-ink">Capstone Research Paper</p>
-              <p class="mt-1 text-sm leading-6">Read the project context, methodology, literature review, and selected references.</p>
-              <!-- 研究论文网页链接：如移动文件，请修改 href="research-paper.html" -->
-              <a href="research-paper.html" target="_blank" rel="noopener" class="mt-3 inline-flex text-sm font-bold text-coral hover:text-sage">Read research paper <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a>
-            </div>
-          </div>`;
-        researchCard.appendChild(paperLink);
-      }
-
       // 模块眉题：避免与下方大标题重复，同时保留编号与阅读层级。
       const eyebrowLabels = {
         education: '02 / Academic Foundation',
         research: '04 / Inquiry & Practice',
-        experience: '05 / Classroom Impact',
-        presentations: '06 / Presentations & Engagement',
+        experience: '04 / Classroom Impact',
+        presentations: '05 / Presentations & Engagement',
         licensure: '07 / Professional Standing',
         honors: '08 / Recognition'
       };

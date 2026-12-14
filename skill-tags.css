@@ -1,0 +1,22 @@
+#skills .portfolio-skill-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+#skills .portfolio-skill-tags li {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: .3rem .65rem;
+  border: 1px solid #cbdcd5;
+  border-radius: .75rem;
+  background: #edf4f0;
+  color: #145449;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

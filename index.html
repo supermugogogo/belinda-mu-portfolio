@@ -53,7 +53,7 @@ article h3 span{display:block}article p a{display:inline-block;margin-right:16px
 #experience .res .rtext{flex:1;min-width:0}#experience .res p{margin:0 0 4px;font-size:14px}#experience .res p:first-child{font-weight:600}
 #experience .res img{flex:none;width:132px;height:92px;min-height:0;object-fit:cover;object-position:top;border-radius:8px;background:#fff}
 @media(max-width:700px){.about{grid-template-columns:1fr}#experience .res img{width:96px;height:68px}}
-.ring{min-height:600px}.stage article{overflow:auto;padding:16px}.stage p{font-size:14px}.stage figure{min-height:180px}.stage article:not([aria-current=true]) a{pointer-events:none}
+.ring{min-height:600px}.stage article{overflow:auto;padding:16px;touch-action:pan-y}.stage p{font-size:14px}.stage figure{min-height:180px}.stage article:not([aria-current=true]) a{pointer-events:none}
 @media(max-width:700px){.ring{min-height:700px}.stage article{width:88%}}
 form{max-width:560px;margin:auto;display:grid;gap:12px;text-align:left}input,textarea{width:100%;border:0;border-radius:8px;padding:12px;font:inherit}form button{border:0;border-radius:8px;padding:13px;font:600 16px inherit;cursor:pointer}footer h2{margin-bottom:16px}</style></head><body>
 <div class="glow"><header class="wrap"><nav><a href="#summary">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#presentations">Presentations</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><b>EDUCATOR &amp; RESEARCHER-IN-TRAINING · CHARLOTTE, NC</b><h1>BELINDA MU</h1><div class="intro"><div><small>ZONGCHAO MU</small><p>Supporting multilingual learners through inclusive curriculum, immersive instruction, and cross-cultural research.</p><a class="btn" href="#contact">Get in touch</a></div><img src="profile-photo.webp" alt="Portrait of Belinda Mu"></div></header></div>
@@ -123,8 +123,11 @@ const st=document.querySelector('.stage'),it=[...st.children];let cur=0;
 function draw(){it.forEach((e,i)=>{const a=(i-cur)*2*Math.PI/it.length,z=Math.cos(a),x=Math.sin(a);e.style.transform=`translateX(${-50+x*62}%) scale(${.58+.21*(z+1)}) rotateY(${-x*28}deg)`;e.style.zIndex=Math.round((z+1)*10);e.style.opacity=.35+.325*(z+1);e.setAttribute('aria-current',z>.99)})}
 function go(d){cur=(cur+d+it.length)%it.length;draw()}
 let x0=null,moved=false;
-st.onpointerdown=e=>{x0=e.clientX;moved=false};
-st.onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){moved=true;go(d<0?1:-1)}};
+let xl=0;
+st.onpointerdown=e=>{x0=xl=e.clientX;moved=false};
+st.onpointermove=e=>{if(x0!==null)xl=e.clientX};
+const fin=e=>{if(x0===null)return;const d=(e.type==='pointercancel'?xl:e.clientX)-x0;x0=null;if(Math.abs(d)>40){moved=true;go(d<0?1:-1)}};
+st.onpointerup=fin;st.onpointercancel=fin;
 it.forEach((e,i)=>e.onclick=()=>{if(!moved){cur=i;draw()}});
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(+b.dataset.d));
 draw();addEventListener('resize',fit);addEventListener('load',fit);new ResizeObserver(fit).observe(document.querySelector('main'));fit();</script><script>

@@ -146,12 +146,12 @@ function stop(){on=false;stream?.getTracks().forEach(t=>t.stop());$('gv').style.
 $('gb').onclick=async()=>{if(on)return stop();$('gb').disabled=true;say('Loading…');
 try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
 if(!rec){const m=await import(V+'/vision_bundle.mjs');const f=await m.FilesetResolver.forVisionTasks(V+'/wasm');
-rec=await m.GestureRecognizer.createFromOptions(f,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task'},runningMode:'VIDEO'})}
+rec=await m.GestureRecognizer.createFromOptions(f,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task'},runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.3,minHandPresenceConfidence:.3,minTrackingConfidence:.3})}
 const v=$('gv');v.srcObject=stream;await v.play();v.style.display='block';on=true;$('gb').textContent='Turn off gestures';say('Camera on · hold up your hand');loop()}
 catch(e){stop();say('Couldn’t start. Allow camera access and use the https address.')}
 $('gb').disabled=false};
 let pose='',since=0,last='';
-function act(name,fn,now){fn();last=name;wait=now+1200;trail=[]}
+function act(name,fn,now){fn();last=name;wait=now+900;trail=[]}
 function stops(){const m=document.querySelector('main'),out=[0];let y=m.offsetTop;
 for(const c of m.querySelectorAll('.card')){const t=parseFloat(c.style.top)||14;if(t<0)out.push(y-14);out.push(y-t);y+=c.offsetHeight+parseFloat(getComputedStyle(c).marginBottom)}
 out.push(document.documentElement.scrollHeight-innerHeight);return out.map(Math.round).sort((a,b)=>a-b)}
@@ -160,19 +160,28 @@ function page(d){const s=stops(),y=performance.now()-tt<1200&&target!==null?targ
 if(n===undefined)return;target=n;tt=performance.now();scrollTo({top:n,behavior:'smooth'})}
 function side(d){const st=document.querySelector('.stage'),r=st.getBoundingClientRect();
 if(st.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)))document.querySelector('.nav button[data-d="'+d+'"]').click();else page(d)}
-function classify(h){const far=i=>Math.hypot(h[i].x-h[0].x,h[i].y-h[0].y),open=i=>far(i)>far(i-2)*1.15;
+function classify(h){const far=i=>Math.hypot(h[i].x-h[0].x,h[i].y-h[0].y),open=i=>far(i)>far(i-2)*1.08;
 if(open(8)&&open(12)&&!open(16)&&!open(20))return'V';
 if(open(8)&&!open(12)&&!open(16)&&!open(20)){const dx=h[8].x-h[5].x,dy=h[8].y-h[5].y;
-if(Math.hypot(dx,dy)<.06)return'';if(Math.abs(dy)>1.4*Math.abs(dx))return'vert';if(Math.abs(dx)>1.4*Math.abs(dy))return'horiz'}return''}
+if(Math.hypot(dx,dy)<.045)return'';if(Math.abs(dy)>1.15*Math.abs(dx))return'vert';if(Math.abs(dx)>1.15*Math.abs(dy))return'horiz'}return''}
 const NAME={vert:'☝️ vertical finger · next card',horiz:'👉 sideways finger · previous card',V:'✌️ V sign · sweep left/right, or hold for next'};
-function loop(){if(!on)return;const now=performance.now(),r=rec.recognizeForVideo($('gv'),now),h=r.landmarks[0];
-if(!h){trail=[];pose='';say('📷 Camera on · no hand detected')}
-else{const p=classify(h);if(p!==pose){pose=p;since=now;trail=[]}
-say('📷 Camera on · '+(p?NAME[p]:'hand detected')+(last?' · last: '+last:''));
-if(now>wait&&p){
-if(p==='vert'||p==='horiz'){if(now-since>250)act(p,()=>page(p==='vert'?1:-1),now)}
-else{trail.push([now,h[9].x]);trail=trail.filter(q=>now-q[0]<700);const dx=h[9].x-trail[0][1];
-if(Math.abs(dx)>.08)act(dx>0?'V left':'V right',()=>side(dx>0?1:-1),now);
-else if(now-since>1200)act('V hold',()=>side(1),now)}}}
+let hist=[],vStart=0,vSeen=0,lt=-1;
+function step(p,x,now){hist.push([now,p,x]);hist=hist.filter(q=>now-q[0]<400);
+const n={vert:0,horiz:0,V:0};hist.forEach(q=>{if(q[1])n[q[1]]++});
+let best='',bn=0;for(const k in n)if(n[k]>bn){best=k;bn=n[k]}
+const ok=bn>=3&&bn>=hist.length*.45,c=ok?best:'';
+if(c==='V'){vSeen=now;if(!vStart)vStart=now}else if(now-vSeen>350)vStart=0;
+if(now<=wait||!c)return c;
+if(c==='V'){const xs=hist.filter(q=>q[1]==='V').map(q=>q[2]),dx=xs[xs.length-1]-xs[0];
+if(Math.abs(dx)>.07){act(dx>0?'V left':'V right',()=>side(dx>0?1:-1),now);vStart=0}
+else if(now-vStart>1100){act('V hold',()=>side(1),now);vStart=0}}
+else act(c,()=>page(c==='vert'?1:-1),now);
+return c}
+function loop(){if(!on)return;const v=$('gv');
+if(v.readyState<2||v.currentTime===lt){requestAnimationFrame(loop);return}lt=v.currentTime;
+const now=performance.now(),r=rec.recognizeForVideo(v,now),h=r.landmarks[0];
+if(!h){hist=[];vStart=0;say('📷 Camera on · no hand detected')}
+else{const p=classify(h),c=step(p,h[9].x,now);
+say('📷 Camera on · '+(c?NAME[c]:p?NAME[p]:'hand detected')+(last?' · last: '+last:''))}
 requestAnimationFrame(loop)}
 </script></body></html>

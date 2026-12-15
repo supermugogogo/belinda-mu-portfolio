@@ -123,11 +123,16 @@ const st=document.querySelector('.stage'),it=[...st.children];let cur=0;
 function draw(){it.forEach((e,i)=>{const a=(i-cur)*2*Math.PI/it.length,z=Math.cos(a),x=Math.sin(a);e.style.transform=`translateX(${-50+x*62}%) scale(${.58+.21*(z+1)}) rotateY(${-x*28}deg)`;e.style.zIndex=Math.round((z+1)*10);e.style.opacity=.35+.325*(z+1);e.setAttribute('aria-current',z>.99)})}
 function go(d){cur=(cur+d+it.length)%it.length;draw()}
 let x0=null,moved=false;
-let xl=0;
-st.onpointerdown=e=>{x0=xl=e.clientX;moved=false};
+let xl=0,tx=0,ty=0,lx=0,ly=0,tOn=false;
+const sw=(dx,dy)=>{if(Math.abs(dx)>40&&Math.abs(dx)>1.2*Math.abs(dy)){moved=true;go(dx<0?1:-1)}};
+st.onpointerdown=e=>{if(e.pointerType==='touch')return;x0=xl=e.clientX;moved=false};
 st.onpointermove=e=>{if(x0!==null)xl=e.clientX};
-const fin=e=>{if(x0===null)return;const d=(e.type==='pointercancel'?xl:e.clientX)-x0;x0=null;if(Math.abs(d)>40){moved=true;go(d<0?1:-1)}};
+const fin=e=>{if(e.pointerType==='touch'||x0===null)return;const d=(e.type==='pointercancel'?xl:e.clientX)-x0;x0=null;sw(d,0)};
 st.onpointerup=fin;st.onpointercancel=fin;
+st.addEventListener('touchstart',e=>{if(e.touches.length!==1){tOn=false;return}tx=lx=e.touches[0].clientX;ty=ly=e.touches[0].clientY;tOn=true;moved=false},{passive:true});
+st.addEventListener('touchmove',e=>{if(tOn){lx=e.touches[0].clientX;ly=e.touches[0].clientY}},{passive:true});
+st.addEventListener('touchend',e=>{if(!tOn)return;tOn=false;const t=e.changedTouches[0];sw(t.clientX-tx,t.clientY-ty)},{passive:true});
+st.addEventListener('touchcancel',()=>{if(!tOn)return;tOn=false;sw(lx-tx,ly-ty)},{passive:true});
 it.forEach((e,i)=>e.onclick=()=>{if(!moved){cur=i;draw()}});
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(+b.dataset.d));
 draw();addEventListener('resize',fit);addEventListener('load',fit);new ResizeObserver(fit).observe(document.querySelector('main'));fit();</script><script>

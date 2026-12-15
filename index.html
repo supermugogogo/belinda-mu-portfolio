@@ -160,17 +160,19 @@ function page(d){const s=stops(),y=performance.now()-tt<1200&&target!==null?targ
 if(n===undefined)return;target=n;tt=performance.now();scrollTo({top:n,behavior:'smooth'})}
 function side(d){const st=document.querySelector('.stage'),r=st.getBoundingClientRect();
 if(st.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)))document.querySelector('.nav button[data-d="'+d+'"]').click();else page(d)}
-function loop(){if(!on)return;const now=performance.now(),r=rec.recognizeForVideo($('gv'),now),h=r.landmarks[0],g=r.gestures[0]?.[0]?.categoryName;
+function classify(h){const far=i=>Math.hypot(h[i].x-h[0].x,h[i].y-h[0].y),open=i=>far(i)>far(i-2)*1.15;
+if(open(8)&&open(12)&&!open(16)&&!open(20))return'V';
+if(open(8)&&!open(12)&&!open(16)&&!open(20)){const dx=h[8].x-h[5].x,dy=h[8].y-h[5].y;
+if(Math.hypot(dx,dy)<.06)return'';if(Math.abs(dy)>1.4*Math.abs(dx))return'vert';if(Math.abs(dx)>1.4*Math.abs(dy))return'horiz'}return''}
+const NAME={vert:'☝️ vertical finger · next card',horiz:'👉 sideways finger · previous card',V:'✌️ V sign · sweep left/right, or hold for next'};
+function loop(){if(!on)return;const now=performance.now(),r=rec.recognizeForVideo($('gv'),now),h=r.landmarks[0];
 if(!h){trail=[];pose='';say('📷 Camera on · no hand detected')}
-else{const far=i=>Math.hypot(h[i].x-h[0].x,h[i].y-h[0].y),open=i=>far(i)>far(i-2)*1.15;
-let p='';if(g==='Thumb_Up')p='👍';else if(g==='Thumb_Down')p='👎';
-else if(open(8)&&!open(12)&&!open(16)&&!open(20)){const dy=h[8].y-h[5].y;if(dy<-.07)p='☝️';else if(dy>.07)p='👇'}
-if(p!==pose){pose=p;since=now}
-say('📷 Camera on · hand detected '+p+(last?' · last: '+last:''));
-if(now>wait){
-if(p){trail=[];if(now-since>250)act(p,()=>page(p==='👍'||p==='☝️'?-1:1),now)}
-else{trail.push([now,h[9].x,h[9].y]);trail=trail.filter(q=>now-q[0]<600);const dx=h[9].x-trail[0][1],dy=h[9].y-trail[0][2];
-if(Math.abs(dx)>.09&&Math.abs(dx)>Math.abs(dy))act(dx>0?'swipe left':'swipe right',()=>side(dx>0?1:-1),now);
-else if(Math.abs(dy)>.11)act(dy<0?'swipe up':'swipe down',()=>page(dy<0?1:-1),now)}}}
+else{const p=classify(h);if(p!==pose){pose=p;since=now;trail=[]}
+say('📷 Camera on · '+(p?NAME[p]:'hand detected')+(last?' · last: '+last:''));
+if(now>wait&&p){
+if(p==='vert'||p==='horiz'){if(now-since>250)act(p,()=>page(p==='vert'?1:-1),now)}
+else{trail.push([now,h[9].x]);trail=trail.filter(q=>now-q[0]<700);const dx=h[9].x-trail[0][1];
+if(Math.abs(dx)>.08)act(dx>0?'V left':'V right',()=>side(dx>0?1:-1),now);
+else if(now-since>1200)act('V hold',()=>side(1),now)}}}
 requestAnimationFrame(loop)}
 </script></body></html>

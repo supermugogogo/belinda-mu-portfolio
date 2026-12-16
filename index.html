@@ -56,7 +56,7 @@ article h3 span{display:block}article p a{display:inline-block;margin-right:16px
 .ring{min-height:600px}.stage article{overflow:auto;padding:16px;touch-action:pan-y}.stage p{font-size:14px}.stage figure{min-height:180px}.stage article:not([aria-current=true]) a{pointer-events:none}
 @media(max-width:700px){.ring{min-height:700px}.stage article{width:88%}}
 form{max-width:560px;margin:auto;display:grid;gap:12px;text-align:left}input,textarea{width:100%;border:0;border-radius:8px;padding:12px;font:inherit}form button{border:0;border-radius:8px;padding:13px;font:600 16px inherit;cursor:pointer}footer h2{margin-bottom:16px}html.demo{overflow:hidden;scroll-behavior:auto}
-html.demo body{display:grid;grid-template:1fr/1fr;align-items:center;min-height:100vh}
+html.demo body{display:grid;grid-template:100%/100%;align-items:center;min-height:0;overflow:hidden}
 html.demo body>.glow,html.demo body>main,html.demo body>footer{grid-area:1/1;min-width:0}
 html.demo main.wrap{width:100%}
 html.demo header{min-height:0}
@@ -198,8 +198,8 @@ cur=el;k++;const sg=k%2?-1:1;el.style.setProperty('--rf',(sg*(.5+(k*37%5)/10)).t
 el.classList.add('d-on');pt=setTimeout(()=>{if(prev){prev.classList.remove('d-prev');prev=null}},T.drop*.55)}
 function shrink(){R.classList.add('demo');let z=1;R.style.zoom=1;
 const ok=()=>slides().every(e=>{e.style.animation='none';e.classList.add('d-on');const h=e.getBoundingClientRect().height;e.classList.remove('d-on');e.style.animation='';return h<=innerHeight-40});
-while(!ok()&&z>.4){z=Math.round((z-.05)*100)/100;R.style.zoom=z}return z}
-function reset(){auto=false;rid++;clearTimeout(pt);slides().forEach(e=>{e.classList.remove('d-on','d-prev');e.style.animation=''});cur=prev=null;R.classList.remove('demo');R.style.zoom='';window.fit&&fit();$('ab').textContent='▶ Auto demo'}
+while(!ok()&&z>.4){z=Math.round((z-.05)*100)/100;R.style.zoom=z}document.body.style.height=(innerHeight/z)+'px';return z}
+function reset(){auto=false;rid++;clearTimeout(pt);slides().forEach(e=>{e.classList.remove('d-on','d-prev');e.style.animation=''});cur=prev=null;R.classList.remove('demo');R.style.zoom='';document.body.style.height='';window.fit&&fit();$('ab').textContent='▶ Auto demo'}
 function autoStop(){if(!auto)return;const el=cur;reset();if(el&&el.id)goTo(el.id);else scrollTo({top:0,behavior:'instant'})}
 async function autoRun(){const id=++rid;scrollTo({top:0,behavior:'instant'});shrink();
 if(!await nap(id,T.start))return;

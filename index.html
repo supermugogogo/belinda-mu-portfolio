@@ -118,7 +118,7 @@ form{max-width:560px;margin:auto;display:grid;gap:12px;text-align:left}input,tex
 </article></div></section><section class="card" id="honors" style="background:#F8DCF1;--i:7"><h2><small>08</small>Awards & Honors</h2><div class="grid"><article><div class="logo ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></svg></div><h3>Phi Kappa Phi Honor Society</h3><p>Elected Member · Elon University</p></article><article><div class="logo ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></div><h3>Teacher of the Month Nominee</h3><p>Cox Mill Elementary School</p></article><article><div class="logo ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h3>National Scholarship</h3><p>Shandong Agricultural Administrators' College</p></article></div></section></main>
 <footer id="contact"><h2>Start a conversation.</h2><p style="color:#fff;margin-bottom:24px">For research, teaching, student support, and curriculum design opportunities.</p><form action="https://formspree.io/f/xkodezde" method="POST"><input type="hidden" name="_subject" value="New portfolio website enquiry" /><div><div><label for="name">Name</label><input id="name" name="name" type="text" required /></div><div><label for="visitor-email">Email</label><input id="visitor-email" name="email" type="email" required /></div></div><div><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div><button type="submit">Send message</button></form><p style="margin-top:20px"><a class="btn" href="mailto:supermugogogo@gmail.com">supermugogogo@gmail.com</a></p><p style="color:#bbb;margin:30px 0 70px">© 2026 Belinda Mu</p></footer>
 <script>const c=[...document.querySelectorAll('.card')];
-function fit(){c.forEach((e,i)=>e.style.top=Math.min(14+i*9,innerHeight-e.offsetHeight-10)+'px')}
+function fit(){const z=parseFloat(document.documentElement.style.zoom)||1;c.forEach((e,i)=>e.style.top=Math.min(14+i*9,(innerHeight-e.getBoundingClientRect().height)/z-10)+'px')}
 const st=document.querySelector('.stage'),it=[...st.children];let cur=0;
 function draw(){it.forEach((e,i)=>{const a=(i-cur)*2*Math.PI/it.length,z=Math.cos(a),x=Math.sin(a);e.style.transform=`translateX(${-50+x*62}%) scale(${.58+.21*(z+1)}) rotateY(${-x*28}deg)`;e.style.zIndex=Math.round((z+1)*10);e.style.opacity=.35+.325*(z+1);e.setAttribute('aria-current',z>.99)})}
 function go(d){cur=(cur+d+it.length)%it.length;draw()}
@@ -165,17 +165,23 @@ function page(d){const s=stops(),y=performance.now()-tt<1200&&target!==null?targ
 if(n===undefined)return;target=n;tt=performance.now();scrollTo({top:n,behavior:'smooth'})}
 function side(d){const st=document.querySelector('.stage'),r=st.getBoundingClientRect();
 if(st.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)))document.querySelector('.nav button[data-d="'+d+'"]').click();else page(d)}
-const T=window.demoT={start:2500,move:1600,ring:3200,dwell:6500};
+const T=window.demoT={start:1200,move:1300,ring:1100,dwell:1000};
 let auto=false,rid=0;
 const nap=(id,ms)=>new Promise(r=>setTimeout(r,ms)).then(()=>id===rid&&auto);
 const onRing=()=>{const st=document.querySelector('.stage'),r=st.getBoundingClientRect();return st.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))};
-function autoStop(){auto=false;rid++;$('ab').textContent='▶ Auto demo'}
-async function autoRun(){const id=++rid;scrollTo({top:0,behavior:'smooth'});
+const cardsOk=z=>[...document.querySelectorAll('main .card')].every((c,k)=>c.getBoundingClientRect().height+(14+9*k)*z+10<=innerHeight);
+function shrink(){const R=document.documentElement;let z=1;R.style.zoom=1;while(!cardsOk(z)&&z>.4){z=Math.round((z-.05)*100)/100;R.style.zoom=z}window.fit&&fit();return z}
+function reset(){auto=false;rid++;document.documentElement.style.zoom='';window.fit&&fit();$('ab').textContent='▶ Auto demo'}
+function autoStop(){if(!auto)return;const e=document.elementFromPoint(innerWidth/2,innerHeight/2),c=e&&e.closest('.card');reset();if(c)goTo(c.id)}
+async function autoRun(){const id=++rid,z=shrink();scrollTo({top:0,behavior:'instant'});
+if(!await nap(id,400))return;
+const cs=[...document.querySelectorAll('main .card')],stops=cs.map(c=>Math.round(c.getBoundingClientRect().top+scrollY-(parseFloat(c.style.top)||14)*z));
+stops.push(document.documentElement.scrollHeight-innerHeight);
 if(!await nap(id,T.start))return;
-while(true){const y0=scrollY;page(1);if(!await nap(id,T.move))return;
-if(Math.abs(scrollY-y0)<6){await nap(id,T.dwell);if(id===rid){scrollTo({top:0,behavior:'smooth'});autoStop()}return}
-if(onRing()){for(let k=0;k<3;k++){if(!await nap(id,T.ring))return;side(1)}}
-if(!await nap(id,T.dwell))return}}
+for(let k=0;k<stops.length;k++){scrollTo({top:stops[k],behavior:'smooth'});if(!await nap(id,T.move))return;
+if(cs[k]&&cs[k].id==='research'){for(let n=0;n<3;n++){if(!await nap(id,T.ring))return;side(1)}}
+if(!await nap(id,T.dwell))return}
+reset();scrollTo({top:0,behavior:'smooth'})}
 $('ab').onclick=()=>{if(auto)return autoStop();auto=true;$('ab').textContent='⏸ Stop demo';autoRun()};
 ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>{if(auto)autoStop()},{passive:true}));
 document.querySelector('.stage').addEventListener('pointerdown',()=>{if(auto)autoStop()});

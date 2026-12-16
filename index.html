@@ -142,7 +142,7 @@ addEventListener('load',()=>setTimeout(()=>goTo(location.hash.slice(1)),100));
 </script><div id="gz" style="position:fixed;right:14px;bottom:14px;z-index:50;text-align:right">
 <video id="gv" playsinline muted style="display:none;position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
 <div id="gm" role="status" style="display:none;background:#fff;border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0"></div>
-<button id="gb" style="background:#111;color:#fff;border:0;border-radius:99px;padding:13px 20px;font-weight:600;cursor:pointer">✋ Gesture control</button></div>
+<button id="ab" style="background:#fff;color:#111;border:2px solid #111;border-radius:99px;padding:11px 18px;font-weight:600;cursor:pointer;margin-right:8px">▶ Auto demo</button><button id="gb" style="background:#111;color:#fff;border:0;border-radius:99px;padding:13px 20px;font-weight:600;cursor:pointer">✋ Gesture control</button></div>
 <script type="module">
 const $=id=>document.getElementById(id),V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 let rec,stream,on=false,trail=[],wait=0;
@@ -165,6 +165,20 @@ function page(d){const s=stops(),y=performance.now()-tt<1200&&target!==null?targ
 if(n===undefined)return;target=n;tt=performance.now();scrollTo({top:n,behavior:'smooth'})}
 function side(d){const st=document.querySelector('.stage'),r=st.getBoundingClientRect();
 if(st.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)))document.querySelector('.nav button[data-d="'+d+'"]').click();else page(d)}
+const T=window.demoT={start:2500,move:1600,ring:3200,dwell:6500};
+let auto=false,rid=0;
+const nap=(id,ms)=>new Promise(r=>setTimeout(r,ms)).then(()=>id===rid&&auto);
+const onRing=()=>{const st=document.querySelector('.stage'),r=st.getBoundingClientRect();return st.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))};
+function autoStop(){auto=false;rid++;$('ab').textContent='▶ Auto demo'}
+async function autoRun(){const id=++rid;scrollTo({top:0,behavior:'smooth'});
+if(!await nap(id,T.start))return;
+while(true){const y0=scrollY;page(1);if(!await nap(id,T.move))return;
+if(Math.abs(scrollY-y0)<6){await nap(id,T.dwell);if(id===rid){scrollTo({top:0,behavior:'smooth'});autoStop()}return}
+if(onRing()){for(let k=0;k<3;k++){if(!await nap(id,T.ring))return;side(1)}}
+if(!await nap(id,T.dwell))return}}
+$('ab').onclick=()=>{if(auto)return autoStop();auto=true;$('ab').textContent='⏸ Stop demo';autoRun()};
+['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>{if(auto)autoStop()},{passive:true}));
+document.querySelector('.stage').addEventListener('pointerdown',()=>{if(auto)autoStop()});
 function classify(h){const far=i=>Math.hypot(h[i].x-h[0].x,h[i].y-h[0].y),open=i=>far(i)>far(i-2)*1.08;
 if(open(8)&&open(12)&&!open(16)&&!open(20))return'V';
 if(open(8)&&!open(12)&&!open(16)&&!open(20)){const dx=h[8].x-h[5].x,dy=h[8].y-h[5].y;

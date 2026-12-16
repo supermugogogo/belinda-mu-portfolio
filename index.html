@@ -55,8 +55,8 @@ article h3 span{display:block}article p a{display:inline-block;margin-right:16px
 @media(max-width:700px){.about{grid-template-columns:1fr}#experience .res img{width:96px;height:68px}}
 .ring{min-height:600px}.stage article{overflow:auto;padding:16px;touch-action:pan-y}.stage p{font-size:14px}.stage figure{min-height:180px}.stage article:not([aria-current=true]) a{pointer-events:none}
 @media(max-width:700px){.ring{min-height:700px}.stage article{width:88%}}
-form{max-width:560px;margin:auto;display:grid;gap:12px;text-align:left}input,textarea{width:100%;border:0;border-radius:8px;padding:12px;font:inherit}form button{border:0;border-radius:8px;padding:13px;font:600 16px inherit;cursor:pointer}footer h2{margin-bottom:16px}html.demo{overflow:hidden;scroll-behavior:auto}
-html.demo body{display:grid;grid-template:100%/100%;align-items:center;min-height:0;overflow:hidden}
+form{max-width:560px;margin:auto;display:grid;gap:12px;text-align:left}input,textarea{width:100%;border:0;border-radius:8px;padding:12px;font:inherit}form button{border:0;border-radius:8px;padding:13px;font:600 16px inherit;cursor:pointer}footer h2{margin-bottom:16px}html.demo{overflow:hidden;scroll-behavior:auto;background:radial-gradient(circle at 8% 14%,#C4F2C0,transparent 42%),radial-gradient(circle at 48% 0,#F6F29A,transparent 44%),radial-gradient(circle at 94% 12%,#FFD6CC,transparent 40%),radial-gradient(circle at 6% 92%,#F6F29A,transparent 42%),radial-gradient(circle at 50% 104%,#FFD6CC,transparent 44%),radial-gradient(circle at 96% 90%,#C4F2C0,transparent 42%) #F7F5EF}
+html.demo body{background:transparent;display:grid;grid-template:100%/100%;align-items:center;min-height:0;overflow:hidden}
 html.demo body>.glow,html.demo body>main,html.demo body>footer{grid-area:1/1;min-width:0}
 html.demo main.wrap{width:100%}
 html.demo main.wrap{display:grid;grid-template:auto/100%;align-items:center}
@@ -70,8 +70,8 @@ html.demo header{min-height:0}
 html.demo .glow,html.demo footer,html.demo main>.card{display:none;position:relative;top:auto!important;min-height:0;margin-bottom:0}
 html.demo .glow.d-on,html.demo .glow.d-prev,html.demo footer.d-on,html.demo footer.d-prev{display:block}
 html.demo main>.card.d-on,html.demo main>.card.d-prev{display:flex}
-html.demo .d-prev{z-index:1!important;transform:rotate(var(--rp,0deg))}
-html.demo .d-on{z-index:2!important;animation:ddrop .8s both}
+html.demo .d-prev{z-index:var(--z,1)!important;transform:rotate(var(--rf,0deg))}
+html.demo .d-on{z-index:var(--z,2)!important;animation:ddrop .8s both}
 @keyframes ddrop{0%{opacity:0;transform:translateY(-100vh) rotate(var(--r0,-7deg));animation-timing-function:cubic-bezier(.5,0,.9,.55)}8%{opacity:1}65%{transform:translateY(0) rotate(var(--r1,2deg));animation-timing-function:cubic-bezier(.2,.6,.3,1)}100%{transform:translateY(0) rotate(var(--rf,-.7deg))}}
 @media (prefers-reduced-motion:reduce){html.demo .d-on{animation:none!important;transform:rotate(var(--rf,0deg))}}
 /* themed card borders */
@@ -199,10 +199,10 @@ const T=window.demoT={start:300,drop:800,dwell:1000,ring:1000};
 let auto=false,rid=0,cur=null,prev=null,pt=0,k=0;
 const nap=(id,ms)=>new Promise(r=>setTimeout(r,ms)).then(()=>id===rid&&auto);
 const R=document.documentElement,slides=()=>[document.querySelector('.glow'),...document.querySelectorAll('main .card'),document.querySelector('footer')];
-function show(el){clearTimeout(pt);if(prev)prev.classList.remove('d-prev');
-if(cur){cur.classList.remove('d-on');cur.classList.add('d-prev');cur.style.setProperty('--rp',cur.style.getPropertyValue('--rf'));prev=cur}
-cur=el;k++;const sg=k%2?-1:1;el.style.setProperty('--rf',(sg*(.5+(k*37%5)/10)).toFixed(2)+'deg');el.style.setProperty('--r0',(-sg*(5+k%3*2))+'deg');el.style.setProperty('--r1',(sg*2.2)+'deg');
-el.classList.add('d-on');pt=setTimeout(()=>{if(prev){prev.classList.remove('d-prev');prev=null}},T.drop*.55)}
+function show(el){clearTimeout(pt);
+if(cur){cur.classList.remove('d-on');cur.classList.add('d-prev')}
+cur=el;k++;const sg=k%2?-1:1;el.style.setProperty('--rf',(sg*(.5+(k*37%5)/10)).toFixed(2)+'deg');el.style.setProperty('--r0',(-sg*(5+k%3*2))+'deg');el.style.setProperty('--r1',(sg*2.2)+'deg');el.style.setProperty('--z',k+1);
+el.classList.add('d-on')}
 function shrink(){R.classList.add('demo');let z=1;R.style.zoom=1;
 const ok=()=>slides().every(e=>{e.style.animation='none';e.classList.add('d-on');const h=e.getBoundingClientRect().height;e.classList.remove('d-on');e.style.animation='';return h<=innerHeight-40});
 while(!ok()&&z>.4){z=Math.round((z-.05)*100)/100;R.style.zoom=z}document.body.style.height=(innerHeight/z)+'px';return z}

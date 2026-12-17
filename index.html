@@ -72,7 +72,8 @@ html.demo .glow.d-on,html.demo .glow.d-prev,html.demo footer.d-on,html.demo foot
 html.demo main>.card.d-on,html.demo main>.card.d-prev{display:flex}
 html.demo .d-prev{z-index:var(--z,1)!important;transform:rotate(var(--rf,0deg))}
 html.demo .d-on{z-index:var(--z,2)!important;animation:ddrop .8s both}
-@keyframes ddrop{0%{opacity:0;transform:translateY(-100vh) rotate(var(--r0,-7deg));animation-timing-function:cubic-bezier(.5,0,.9,.55)}8%{opacity:1}65%{transform:translateY(0) rotate(var(--r1,2deg));animation-timing-function:cubic-bezier(.2,.6,.3,1)}100%{transform:translateY(0) rotate(var(--rf,-.7deg))}}
+@keyframes ddrop{0%{opacity:0;transform:translateY(calc(-110vh / var(--zz,1))) rotate(var(--r0,-7deg));animation-timing-function:cubic-bezier(.5,0,.9,.55)}8%{opacity:1}65%{transform:translateY(0) rotate(var(--r1,2deg));animation-timing-function:cubic-bezier(.2,.6,.3,1)}100%{transform:translateY(0) rotate(var(--rf,-.7deg))}}
+@media (max-width:600px){html.demo body{padding-bottom:60px}}
 @media (prefers-reduced-motion:reduce){html.demo .d-on{animation:none!important;transform:rotate(var(--rf,0deg))}}
 /* themed card borders */
 .card{--bw:14px;border:var(--bw) solid transparent;background:linear-gradient(var(--c),var(--c)) padding-box,var(--bd) border-box;box-shadow:inset 0 0 0 3px #fff,0 -8px 30px #0000001a}
@@ -203,10 +204,11 @@ function show(el){clearTimeout(pt);
 if(cur){cur.classList.remove('d-on');cur.classList.add('d-prev')}
 cur=el;k++;const sg=k%2?-1:1;el.style.setProperty('--rf',(sg*(.5+(k*37%5)/10)).toFixed(2)+'deg');el.style.setProperty('--r0',(-sg*(5+k%3*2))+'deg');el.style.setProperty('--r1',(sg*2.2)+'deg');el.style.setProperty('--z',k+1);
 el.classList.add('d-on')}
-function shrink(){R.classList.add('demo');let z=1;R.style.zoom=1;
-const ok=()=>slides().every(e=>{e.style.animation='none';e.classList.add('d-on');const h=e.getBoundingClientRect().height;e.classList.remove('d-on');e.style.animation='';return h<=innerHeight-40});
-while(!ok()&&z>.4){z=Math.round((z-.05)*100)/100;R.style.zoom=z}document.body.style.height=(innerHeight/z)+'px';return z}
-function reset(){auto=false;rid++;clearTimeout(pt);slides().forEach(e=>{e.classList.remove('d-on','d-prev');e.style.animation=''});cur=prev=null;R.classList.remove('demo');R.style.zoom='';document.body.style.height='';window.fit&&fit();$('ab').textContent='▶ Auto demo'}
+function shrink(){R.classList.add('demo');R.style.zoom='';const H=innerHeight-(innerWidth<=600?100:40);
+slides().forEach(e=>{let z=1;e.style.zoom=1;const h=()=>{e.style.animation='none';e.classList.add('d-on');const x=e.getBoundingClientRect().height;e.classList.remove('d-on');e.style.animation='';return x};
+while(h()>H&&z>.4){z=Math.round((z-.05)*100)/100;e.style.zoom=z}e.style.setProperty('--zz',z)});
+document.body.style.height=innerHeight+'px'}
+function reset(){auto=false;rid++;clearTimeout(pt);slides().forEach(e=>{e.classList.remove('d-on','d-prev');e.style.animation='';e.style.zoom='';e.style.removeProperty('--zz')});cur=prev=null;R.classList.remove('demo');R.style.zoom='';document.body.style.height='';window.fit&&fit();$('ab').textContent='▶ Auto demo'}
 function autoStop(){if(!auto)return;const el=cur;reset();if(el&&el.id)goTo(el.id);else scrollTo({top:0,behavior:'instant'})}
 async function autoRun(){const id=++rid;scrollTo({top:0,behavior:'instant'});shrink();
 if(!await nap(id,T.start))return;
@@ -214,6 +216,7 @@ for(const el of slides()){show(el);if(!await nap(id,T.drop))return;
 if(el.id==='research'){if(!await nap(id,T.dwell))return;for(let n=0;n<3;n++){document.querySelector('.nav button[data-d="1"]').click();if(!await nap(id,T.ring))return}}
 else if(!await nap(id,T.dwell))return}
 reset();scrollTo({top:0,behavior:'instant'})}
+let rz=0;addEventListener('resize',()=>{if(!auto)return;clearTimeout(rz);rz=setTimeout(shrink,200)});
 $('ab').onclick=()=>{if(auto)return autoStop();auto=true;$('ab').textContent='⏸ Stop demo';autoRun()};
 ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>{if(auto)autoStop()},{passive:true}));
 document.querySelector('.stage').addEventListener('pointerdown',()=>{if(auto)autoStop()});
